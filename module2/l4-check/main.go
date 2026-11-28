@@ -5,7 +5,7 @@ import (
 	"strconv"
 )
 
-func meter(str string, count func(int) int, markEnd func() int) error {
+func meter(str string, count func(int), markEnd func()) error {
 	defer markEnd()
 	value, err := strconv.Atoi(str)
 	if err != nil {
@@ -27,13 +27,11 @@ func main() {
 	sum := 0
 	end := 0
 	counterErr := 0
-	counterSum := func(value int) int {
+	counterSum := func(value int) {
 		sum += value
-		return sum + value
 	}
-	counterEnd := func() int {
+	counterEnd := func() {
 		end += 1
-		return end
 	}
 	err := meter("5", counterSum, counterEnd)
 	if err != nil {
