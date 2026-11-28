@@ -5,61 +5,49 @@ import (
 	"strconv"
 )
 
-func count() func(int) int {
-	sum := 0
-	return func(value int) int {
-		sum += value
-		return sum
-	}
-}
-
-func markEnd() func(int) int {
-	sum := 0
-	return func(code int) int {
-		if code == 1 {
-			return sum
-		}
-		sum += 1
-		return sum
-	}
-
-}
-
-func meter(str string, count func(int) int, markEnd func(int) int) (err error) {
-	defer markEnd(0)
+func meter(str string, count func(int) int, markEnd func() int) error {
+	defer markEnd()
 	value, err := strconv.Atoi(str)
 	if err != nil {
 		return fmt.Errorf("ошибка: %v", err)
 	}
 	count(value)
-	return err
+	return nil
 
 }
 
-func showRes(count func(int) int, markEnd func(int) int, counterErr int) {
-	fmt.Printf("сумма:%d\t", count(0))
-	fmt.Printf("завершено попыток:%d\t", markEnd(1))
+func showRes(sum int, counterEnd int, counterErr int) {
+	fmt.Printf("сумма:%d\t", sum)
+	fmt.Printf("завершено попыток:%d\t", counterEnd)
 	fmt.Printf("получено ошибок:%d\n", counterErr)
 
 }
 
 func main() {
-	counter := count()
-	counterEnd := markEnd()
+	sum := 0
+	end := 0
 	counterErr := 0
-	err := meter("5", counter, counterEnd)
-	if err != nil {
-		counterErr += 1
+	counterSum := func(value int) int {
+		sum += value
+		return sum + value
 	}
-	showRes(counter, counterEnd, counterErr)
-	err = meter("abc", counter, counterEnd)
-	if err != nil {
-		counterErr += 1
+	counterEnd := func() int {
+		end += 1
+		return end
 	}
-	showRes(counter, counterEnd, counterErr)
-	err = meter("-2", counter, counterEnd)
+	err := meter("5", counterSum, counterEnd)
 	if err != nil {
-		counterErr += 1
+		counterErr++
 	}
-	showRes(counter, counterEnd, counterErr)
+	showRes(sum, end, counterErr)
+	err = meter("abc", counterSum, counterEnd)
+	if err != nil {
+		counterErr++
+	}
+	showRes(sum, end, counterErr)
+	err = meter("-2", counterSum, counterEnd)
+	if err != nil {
+		counterErr++
+	}
+	showRes(sum, end, counterErr)
 }
