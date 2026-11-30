@@ -6,9 +6,6 @@ import (
 )
 
 func journalStr(str string) {
-	if len(str) == 0 {
-		return
-	}
 	fmt.Println("кол-во байт:", len(str))
 	fmt.Println("кол-во рун:", utf8.RuneCountInString(str))
 	for s, r := range str {
@@ -17,7 +14,9 @@ func journalStr(str string) {
 }
 
 func main() {
-	str := "ID"
+	str := ""
+	journalStr(str)
+	str = "ID"
 	journalStr(str)
 	str = "ЯA🙂Б"
 	journalStr(str)
