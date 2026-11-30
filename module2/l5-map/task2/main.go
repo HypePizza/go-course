@@ -15,11 +15,25 @@ func freqId(input []int) (map[int]int, []int) {
 	return resTable, resSlice
 }
 
-func main() {
-	inputeSlice := []int{20, 12, 20, 1, 12, 20}
-	resTable, resSlice := freqId(inputeSlice)
+func showRes(resTable map[int]int, resSlice []int) {
 	for _, v := range resSlice {
 		fmt.Printf("ID:%d, times:%d\n", v, resTable[v])
 	}
+}
 
+func main() {
+	inputeSlice := []int{20, 12, 20, 1, 12, 20}
+	resTable, resSlice := freqId(inputeSlice)
+	fmt.Println("Первый прогон")
+	showRes(resTable, resSlice)
+
+	inputeSlice = []int{7, 7, 7}
+	resTable, resSlice = freqId(inputeSlice)
+	fmt.Println("Второй прогон")
+	showRes(resTable, resSlice)
+
+	inputeSlice = []int{}
+	resTable, resSlice = freqId(inputeSlice)
+	fmt.Println("Третий прогон")
+	showRes(resTable, resSlice)
 }
