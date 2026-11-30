@@ -5,23 +5,22 @@ import (
 	"unicode/utf8"
 )
 
-func journalStr(str string) (b int, r int, shift []int) {
+func journalStr(str string) {
 	if len(str) == 0 {
-		return 0, 0, []int{}
+		return
 	}
-	b = len(str)
-	r = utf8.RuneCountInString(str)
-	for s := range str {
-		shift = append(shift, s)
+	fmt.Println("кол-во байт:", len(str))
+	fmt.Println("кол-во рун:", utf8.RuneCountInString(str))
+	for s, r := range str {
+		fmt.Printf("руна:%c, смещение:%v\n", r, s)
 	}
-	return
 }
 
 func main() {
 	str := "ID"
-	fmt.Println(journalStr(str))
+	journalStr(str)
 	str = "ЯA🙂Б"
-	fmt.Println(journalStr(str))
+	journalStr(str)
 	str = "水A"
-	fmt.Println(journalStr(str))
+	journalStr(str)
 }
