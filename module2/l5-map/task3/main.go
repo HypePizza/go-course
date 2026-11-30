@@ -6,8 +6,7 @@ import (
 )
 
 func sensData(data map[int]int) map[int]int {
-	snapData := make(map[int]int)
-	snapData = maps.Clone(data)
+	snapData := maps.Clone(data)
 	return snapData
 }
 
