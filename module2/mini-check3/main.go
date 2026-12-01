@@ -36,8 +36,8 @@ func checkRes(input []string, lim int, marks []string, table map[string]int) {
 	fmt.Println("Входные метки:", input)
 	fmt.Println("Лимит:", lim)
 	fmt.Println("Выходные метки:", marks)
-	for k, v := range table {
-		fmt.Printf("%s:%d,", k, v)
+	for _, str := range marks {
+		fmt.Printf("%s:%d,", str, table[str])
 	}
 	fmt.Println()
 }
