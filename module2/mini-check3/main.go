@@ -6,7 +6,7 @@ import (
 	"unicode/utf8"
 )
 
-func aboba(marks []string, lim int) ([]string, map[string]int) {
+func summarizeMarks(marks []string, lim int) ([]string, map[string]int) {
 	resMarks := make([]string, 0)
 	table := make(map[string]int)
 
@@ -23,23 +23,40 @@ func aboba(marks []string, lim int) ([]string, map[string]int) {
 		if len(res) == 0 {
 			continue
 		}
-		resMarks = append(resMarks, res)
+		if table[res] == 0 {
+			resMarks = append(resMarks, res)
+		}
 		table[res] += 1
+
 	}
 	return resMarks, table
 }
 
+func checkRes(input []string, lim int, marks []string, table map[string]int) {
+	fmt.Println("Входные метки:", input)
+	fmt.Println("Лимит:", lim)
+	fmt.Println("Выходные метки:", marks)
+	for k, v := range table {
+		fmt.Printf("%s:%d,", k, v)
+	}
+	fmt.Println()
+}
+
 func main() {
 	input := []string{"水A", "Я🙂", "水Б", "Я", "🙂", "A"}
-	output, _ := aboba(input, 3)
+	output, _ := summarizeMarks(input, 3)
 	output[0] = "X"
-	fmt.Println(aboba(input, 3))
+	marks, table := summarizeMarks(input, 3)
+	checkRes(input, 3, marks, table)
 	fmt.Println(input, output)
 	input = []string{"A", "🙂", "A", "🙂"}
-	fmt.Println(aboba(input, 4))
+	marks, table = summarizeMarks(input, 4)
+	checkRes(input, 4, marks, table)
 	input = []string{"A", "Я"}
-	fmt.Println(aboba(input, 0))
+	marks, table = summarizeMarks(input, 0)
+	checkRes(input, 0, marks, table)
 	input = []string{}
-	fmt.Println(aboba(input, 5))
+	marks, table = summarizeMarks(input, 5)
+	checkRes(input, 5, marks, table)
 
 }
