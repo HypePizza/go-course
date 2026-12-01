@@ -9,6 +9,8 @@ func limit(str string, lim int) (res string) {
 	for b, r := range str {
 		if b+utf8.RuneLen(r) <= lim {
 			res += string(r)
+		} else {
+			return res
 		}
 	}
 	return res
@@ -27,5 +29,4 @@ func main() {
 	fmt.Println(limit(str, 20))
 	str = ""
 	fmt.Println(limit(str, 5))
-
 }
