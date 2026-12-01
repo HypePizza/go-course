@@ -8,7 +8,6 @@ import (
 
 func strMarks(n int, funcs ...func(int) string) string {
 	var b strings.Builder
-	b.Grow(len(funcs))
 	for _, rule := range funcs {
 		b.WriteString(rule(n))
 	}
