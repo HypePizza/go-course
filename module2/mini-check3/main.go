@@ -31,7 +31,10 @@ func aboba(marks []string, lim int) ([]string, map[string]int) {
 
 func main() {
 	input := []string{"水A", "Я🙂", "水Б", "Я", "🙂", "A"}
+	output, _ := aboba(input, 3)
+	output[0] = "X"
 	fmt.Println(aboba(input, 3))
+	fmt.Println(input, output)
 	input = []string{"A", "🙂", "A", "🙂"}
 	fmt.Println(aboba(input, 4))
 	input = []string{"A", "Я"}
