@@ -3,9 +3,9 @@ package main
 import "fmt"
 
 func swap(a, b *int) {
-	p := *a
+	temp := *a
 	*a = *b
-	*b = p
+	*b = temp
 }
 
 func main() {
