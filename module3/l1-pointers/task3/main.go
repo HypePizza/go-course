@@ -11,7 +11,6 @@ func removeAt(nums *[]int, index int) bool {
 	if index < 0 || index >= len(*nums) {
 		return false
 	}
-	//oldlen := len(*nums)
 
 	*nums = append((*nums)[:index], (*nums)[index+1:]...)
 	return true
@@ -42,5 +41,14 @@ func main() {
 	index = 0
 	flag = removeAt(&input, index)
 	fmt.Println(input, flag)
+	input = []int{10, 20}
+	index = 1
+	flag = removeAt(&input, index)
+	fmt.Println(input, flag)
+	var p []int
+	flag = removeAt(&p, 1)
+	fmt.Println(flag)
+	flag = removeAt(nil, 1)
+	fmt.Println(flag)
 
 }
