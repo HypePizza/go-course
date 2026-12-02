@@ -48,7 +48,8 @@ func main() {
 	var p []int
 	flag = removeAt(&p, 1)
 	fmt.Println(flag)
-	flag = removeAt(nil, 1)
+	var c *[]int
+	flag = removeAt(c, 1)
 	fmt.Println(flag)
 
 }
