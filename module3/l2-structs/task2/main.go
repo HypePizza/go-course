@@ -42,12 +42,6 @@ func cloneLog(log Log) Log {
 	return resLog
 }
 
-func checkSensors(log Log) {
-	for _, v := range log.Measurements {
-		fmt.Printf("Sensor ID:%d, Value:%.2f\n", v.SensorID, v.Value)
-	}
-}
-
 func checkAddMeasurement() {
 	fmt.Println("checkAddMeasurement")
 	var log Log
@@ -55,13 +49,13 @@ func checkAddMeasurement() {
 	var p *Log
 	fmt.Println(addMeasurement(p, Measurement{SensorID: 1, Value: 1}))
 	fmt.Println(addMeasurement(&log, Measurement{}))
-	fmt.Printf("len:%d, cap:%d\n", len(log.Measurements), cap(log.Measurements))
+	fmt.Printf("addr:%p,len:%d, cap:%d\n", &log.Measurements, len(log.Measurements), cap(log.Measurements))
 	addMeasurement(&log, Measurement{SensorID: 10, Value: 15.5})
-	fmt.Printf("len:%d, cap:%d\n", len(log.Measurements), cap(log.Measurements))
+	fmt.Printf("addr:%plen:%d, cap:%d\n", &log.Measurements, len(log.Measurements), cap(log.Measurements))
 	addMeasurement(&log, Measurement{SensorID: 20, Value: 25.5})
-	fmt.Printf("len:%d, cap:%d\n", len(log.Measurements), cap(log.Measurements))
+	fmt.Printf("addr:%plen:%d, cap:%d\n", &log.Measurements, len(log.Measurements), cap(log.Measurements))
 	addMeasurement(&log, Measurement{SensorID: 30, Value: 35.5})
-	fmt.Printf("len:%d, cap:%d\n", len(log.Measurements), cap(log.Measurements))
+	fmt.Printf("addr:%plen:%d, cap:%d\n", &log.Measurements, len(log.Measurements), cap(log.Measurements))
 	fmt.Println()
 
 }
@@ -89,7 +83,7 @@ func checkUpdateMeasurement() {
 }
 
 func checkCloneLog() {
-	fmt.Println("checkUpdateMeasurement")
+	fmt.Println("checkCloneLog")
 	var log Log
 	log.Name = "Sensors"
 	copyLog := cloneLog(log)
@@ -100,14 +94,16 @@ func checkCloneLog() {
 	addMeasurement(&log, Measurement{SensorID: 10, Value: 15.5})
 	addMeasurement(&log, Measurement{SensorID: 20, Value: 25.5})
 	addMeasurement(&log, Measurement{SensorID: 30, Value: 35.5})
+	clone := log
 	copyLog = cloneLog(log)
 	fmt.Println(copyLog)
 	fmt.Println(copyLog.Name)
-	fmt.Printf("%p, %p\n", &copyLog, &log)
+	fmt.Printf("%p, %p\n", &copyLog.Measurements, &log.Measurements)
 	log.Measurements[0].SensorID = 100
 	fmt.Println(copyLog)
 	copyLog.Measurements[1].SensorID = 67
 	fmt.Println(log)
+	fmt.Println(clone)
 
 }
 
