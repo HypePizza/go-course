@@ -1,13 +1,24 @@
-true
-Sensor ID:1, Value:154.30
-true
-Sensor ID:1, Value:154.30
+checkAddMeasurement
 false
-Sensor ID:1, Value:20.30
 true
-Sensor ID:1, Value:20.30
-Sensor ID:2, Value:10.55
-Sensor ID:3, Value:67.67
-Sensor ID:1, Value:20.30
-Sensor ID:2, Value:10.55
-Sensor ID:3, Value:33.30
+len:1, cap:1
+len:2, cap:2
+len:3, cap:4
+len:4, cap:4
+
+checkUpdateMeasurement
+true, {Name:Sensors Measurements:[{SensorID:10 Value:100} {SensorID:20 Value:25.5} {SensorID:30 Value:35.5}]}
+true, {Name:Sensors Measurements:[{SensorID:10 Value:100} {SensorID:20 Value:25.5} {SensorID:30 Value:200}]}
+false, {Name:Sensors Measurements:[{SensorID:10 Value:100} {SensorID:20 Value:25.5} {SensorID:30 Value:200}]}
+false, {Name:Sensors Measurements:[{SensorID:10 Value:100} {SensorID:20 Value:25.5} {SensorID:30 Value:200}]}
+false, {Name:Sensors Measurements:[{SensorID:10 Value:100} {SensorID:20 Value:25.5} {SensorID:30 Value:200}]}
+false, {Name:Sensors Measurements:[{SensorID:10 Value:100} {SensorID:20 Value:25.5} {SensorID:30 Value:200}]}
+
+checkUpdateMeasurement
+true
+false 0
+{Sensors [{10 15.5} {20 25.5} {30 35.5}]}
+Sensors
+0x136beba1a240, 0x136beba1a210
+{Sensors [{10 15.5} {20 25.5} {30 35.5}]}
+{Sensors [{100 15.5} {20 25.5} {30 35.5}]}
