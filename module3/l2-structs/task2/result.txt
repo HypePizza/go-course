@@ -1,0 +1,13 @@
+true
+Sensor ID:1, Value:154.30
+true
+Sensor ID:1, Value:154.30
+false
+Sensor ID:1, Value:20.30
+true
+Sensor ID:1, Value:20.30
+Sensor ID:2, Value:10.55
+Sensor ID:3, Value:67.67
+Sensor ID:1, Value:20.30
+Sensor ID:2, Value:10.55
+Sensor ID:3, Value:33.30
