@@ -49,13 +49,13 @@ func checkAddMeasurement() {
 	var p *Log
 	fmt.Println(addMeasurement(p, Measurement{SensorID: 1, Value: 1}))
 	fmt.Println(addMeasurement(&log, Measurement{}))
-	fmt.Printf("addr:%p,len:%d, cap:%d\n", &log.Measurements, len(log.Measurements), cap(log.Measurements))
+	fmt.Printf("addr:%p,len:%d, cap:%d\n", &log.Measurements[0], len(log.Measurements), cap(log.Measurements))
 	addMeasurement(&log, Measurement{SensorID: 10, Value: 15.5})
-	fmt.Printf("addr:%plen:%d, cap:%d\n", &log.Measurements, len(log.Measurements), cap(log.Measurements))
+	fmt.Printf("addr:%plen:%d, cap:%d\n", &log.Measurements[0], len(log.Measurements), cap(log.Measurements))
 	addMeasurement(&log, Measurement{SensorID: 20, Value: 25.5})
-	fmt.Printf("addr:%plen:%d, cap:%d\n", &log.Measurements, len(log.Measurements), cap(log.Measurements))
+	fmt.Printf("addr:%plen:%d, cap:%d\n", &log.Measurements[0], len(log.Measurements), cap(log.Measurements))
 	addMeasurement(&log, Measurement{SensorID: 30, Value: 35.5})
-	fmt.Printf("addr:%plen:%d, cap:%d\n", &log.Measurements, len(log.Measurements), cap(log.Measurements))
+	fmt.Printf("addr:%plen:%d, cap:%d\n", &log.Measurements[0], len(log.Measurements), cap(log.Measurements))
 	fmt.Println()
 
 }
@@ -98,7 +98,7 @@ func checkCloneLog() {
 	copyLog = cloneLog(log)
 	fmt.Println(copyLog)
 	fmt.Println(copyLog.Name)
-	fmt.Printf("%p, %p\n", &copyLog.Measurements, &log.Measurements)
+	fmt.Printf("%p, %p\n", &copyLog.Measurements[0], &log.Measurements[0])
 	log.Measurements[0].SensorID = 100
 	fmt.Println(copyLog)
 	copyLog.Measurements[1].SensorID = 67
