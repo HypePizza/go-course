@@ -50,7 +50,7 @@ func setEnabled(r *Registry, id int, enabled bool) bool {
 		return false
 	}
 	d.Config.Enabled = enabled
-	return false
+	return true
 }
 
 func removeDevice(r *Registry, id int) bool {
