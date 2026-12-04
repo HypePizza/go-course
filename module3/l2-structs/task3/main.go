@@ -3,7 +3,7 @@ package main
 import "fmt"
 
 type DeviceConfig struct {
-	Adress  int
+	Address int
 	Enabled bool
 }
 
@@ -33,9 +33,9 @@ func findDevice(r *Registry, id int) *Device {
 	if id < 0 || r == nil {
 		return nil
 	}
-	for _, v := range r.Devices {
+	for index, v := range r.Devices {
 		if v.ID == id {
-			return &v
+			return &(r.Devices[index])
 		}
 	}
 	return nil
@@ -45,9 +45,9 @@ func setEnabled(r *Registry, id int, enabled bool) bool {
 	if id < 0 || r == nil {
 		return false
 	}
-	for _, d := range r.Devices {
+	for index, d := range r.Devices {
 		if d.ID == id {
-			d.Config.Enabled = enabled
+			r.Devices[index].Config.Enabled = enabled
 			return true
 		}
 	}
@@ -70,24 +70,37 @@ func removeDevice(r *Registry, id int) bool {
 func checkFunc() {
 	reg := Registry{}
 	var p *Registry
-	fmt.Println(addDevice(p, Device{ID: 1, Name: "Sensor", Config: DeviceConfig{Adress: 1, Enabled: true}}))
+	fmt.Println(addDevice(p, Device{ID: 1, Name: "Sensor", Config: DeviceConfig{Address: 1, Enabled: true}}))
 
-	fmt.Println(addDevice(&reg, Device{ID: 1, Name: "Sensor", Config: DeviceConfig{Adress: 1, Enabled: true}}))
-	fmt.Println(addDevice(&reg, Device{ID: 2, Name: "Sensor", Config: DeviceConfig{Adress: 2, Enabled: false}}))
-	fmt.Println(addDevice(&reg, Device{ID: 3, Name: "Sensor", Config: DeviceConfig{Adress: 3, Enabled: true}}))
-	fmt.Println(addDevice(&reg, Device{ID: 1, Name: "Sensor", Config: DeviceConfig{Adress: 1, Enabled: true}}))
-	fmt.Println(addDevice(&reg, Device{ID: 0, Name: "Sensor", Config: DeviceConfig{Adress: 1, Enabled: true}}))
+	fmt.Println(addDevice(&reg, Device{ID: 1, Name: "Sensor", Config: DeviceConfig{Address: 1, Enabled: true}}))
+	fmt.Println(addDevice(&reg, Device{ID: 2, Name: "Sensor", Config: DeviceConfig{Address: 2, Enabled: false}}))
+	fmt.Println(addDevice(&reg, Device{ID: 3, Name: "Sensor", Config: DeviceConfig{Address: 3, Enabled: true}}))
+	fmt.Println(addDevice(&reg, Device{ID: 1, Name: "Sensor", Config: DeviceConfig{Address: 1, Enabled: true}}))
+	fmt.Println(addDevice(&reg, Device{ID: 0, Name: "Sensor", Config: DeviceConfig{Address: 1, Enabled: true}}))
+	fmt.Println(reg.Devices[1].Config.Enabled)
 	fmt.Println(setEnabled(&reg, 2, true))
+	fmt.Println(reg.Devices[1].Config.Enabled)
+	fmt.Println(setEnabled(&reg, 999, true))
 	fmt.Println(findDevice(&reg, 999))
 	fmt.Println(removeDevice(&reg, 1))
-	addDevice(&reg, Device{ID: 1, Name: "Sensor", Config: DeviceConfig{Adress: 1, Enabled: true}})
+	fmt.Println(reg)
+	addDevice(&reg, Device{ID: 1, Name: "Sensor", Config: DeviceConfig{Address: 1, Enabled: true}})
 	fmt.Println(removeDevice(&reg, 2))
-	addDevice(&reg, Device{ID: 2, Name: "Sensor", Config: DeviceConfig{Adress: 2, Enabled: false}})
+	fmt.Println(reg)
+	addDevice(&reg, Device{ID: 2, Name: "Sensor", Config: DeviceConfig{Address: 2, Enabled: false}})
 	fmt.Println(removeDevice(&reg, 3))
-	addDevice(&reg, Device{ID: 3, Name: "Sensor", Config: DeviceConfig{Adress: 3, Enabled: true}})
+	fmt.Println(reg)
+	addDevice(&reg, Device{ID: 3, Name: "Sensor", Config: DeviceConfig{Address: 3, Enabled: true}})
 	fmt.Println(removeDevice(&reg, 3))
 	fmt.Println(removeDevice(&reg, 3))
 	fmt.Println(removeDevice(p, 3))
+	addDevice(&reg, Device{ID: 3, Name: "Sensor", Config: DeviceConfig{Address: 3, Enabled: true}})
+	fmt.Printf("%p, %p\n", findDevice(&reg, 3), &reg.Devices[2])
+	fmt.Println(findDevice(p, 2))
+	fmt.Println(setEnabled(p, 1, true))
+	fmt.Println(findDevice(p, 1))
+	fmt.Println(removeDevice(p, 1))
+
 }
 
 func main() {
