@@ -4,11 +4,24 @@ true
 true
 false
 false
-true
-<nil>
-true
-true
-true
+false
+false
 true
 false
+<nil>
+true
+{[{2 Sensor {2 true}} {3 Sensor {3 true}}]}
+true
+{[{3 Sensor {3 true}} {1 Sensor {1 true}}]}
+true
+{[{1 Sensor {1 true}} {2 Sensor {2 false}}]}
+true
+false
+false
+0x1e4413d38050, 0x1e4413d38050
+<nil>
+false
+<nil>
+false
+<nil>
 false

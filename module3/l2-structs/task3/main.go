@@ -45,12 +45,11 @@ func setEnabled(r *Registry, id int, enabled bool) bool {
 	if id < 0 || r == nil {
 		return false
 	}
-	for index, d := range r.Devices {
-		if d.ID == id {
-			r.Devices[index].Config.Enabled = enabled
-			return true
-		}
+	d := findDevice(r, id)
+	if d == nil {
+		return false
 	}
+	d.Config.Enabled = enabled
 	return false
 }
 
@@ -70,6 +69,7 @@ func removeDevice(r *Registry, id int) bool {
 func checkFunc() {
 	reg := Registry{}
 	var p *Registry
+	c := Registry{}
 	fmt.Println(addDevice(p, Device{ID: 1, Name: "Sensor", Config: DeviceConfig{Address: 1, Enabled: true}}))
 
 	fmt.Println(addDevice(&reg, Device{ID: 1, Name: "Sensor", Config: DeviceConfig{Address: 1, Enabled: true}}))
@@ -100,6 +100,8 @@ func checkFunc() {
 	fmt.Println(setEnabled(p, 1, true))
 	fmt.Println(findDevice(p, 1))
 	fmt.Println(removeDevice(p, 1))
+	fmt.Println(findDevice(&c, 1))
+	fmt.Println(removeDevice(&c, 1))
 
 }
 
