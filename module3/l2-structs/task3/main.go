@@ -95,7 +95,7 @@ func checkFunc() {
 	fmt.Println(removeDevice(&reg, 1))
 	fmt.Println(removeDevice(p, 3))
 	addDevice(&reg, Device{ID: 1, Name: "Sensor", Config: DeviceConfig{Address: 3, Enabled: true}})
-	fmt.Printf("%p, %p\n", findDevice(&reg, 3), &reg.Devices[2])
+	fmt.Printf("%p, %p\n", findDevice(&reg, 3), &reg.Devices[0])
 	fmt.Println(findDevice(p, 2))
 	fmt.Println(setEnabled(p, 1, true))
 	fmt.Println(findDevice(p, 1))
