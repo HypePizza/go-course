@@ -39,6 +39,8 @@ func main() {
 	fmt.Println(thomas.Deposit(0), thomas.GetBalance())
 	fmt.Println(thomas.Withdraw(0), thomas.GetBalance())
 	fmt.Println(thomas.Withdraw(60), thomas.GetBalance())
+	fmt.Println(thomas.Deposit(-50), thomas.GetBalance())
+	fmt.Println(thomas.Withdraw(-67), thomas.GetBalance())
 	var bob *Account
 	fmt.Println(bob.Deposit(10))
 	fmt.Println(bob.Withdraw(10))
